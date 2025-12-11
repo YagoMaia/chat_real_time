@@ -2,26 +2,20 @@ from typing import Any
 
 from pymongo import AsyncMongoClient
 
-from model import Message
+from model import Message, User
 from utils.settings import settings
 
-# MONGO_URL: str = "mongodb://localhost:27017/"
-# DATABASE_NAME : str = "chat_real_time"
-# COLLECTION_NAME : str = "messages"
 
 class MongoConnection:
     def __init__(self):
         self.client = AsyncMongoClient(settings.MONGO_URL)
-        # await self.client.admin.command("ping")
-        # print("Conexão feita com sucesso")
-
 
     async def insert_message(self, message: Message):
         """
         Function that insert a message in databse.
         """
         database = self.client[settings.DATABASE_NAME]
-        collections = database[settings.COLLECTION_NAME]
+        collections = database[settings.COLLECTION_MESSAGES]
         result = await collections.insert_one(message.model_dump(exclude={"id"}))
         return result.acknowledged
 
@@ -31,7 +25,7 @@ class MongoConnection:
         """
         try:
             database = self.client[settings.DATABASE_NAME]
-            collections = database[settings.COLLECTION_NAME]
+            collections = database[settings.COLLECTION_MESSAGES]
             all_messages :list[Message] = []
             cursor = collections.find({"user_to": user_to, "delivered": False})
             async for doc in cursor:
@@ -47,9 +41,40 @@ class MongoConnection:
         """
         try:
             database = self.client[settings.DATABASE_NAME]
-            collections = database[settings.COLLECTION_NAME]
+            collections = database[settings.COLLECTION_MESSAGES]
             await collections.find_one_and_update(filter={"_id": message_id}, update={"$set": {"delivered": True}})
         except Exception as error:
             print(f"Error change status messages: {error}")
+
+    async def save_user(self, user: str):
+        """
+        Function that save user.
+        """
+        try:
+            database = self.client[settings.DATABASE_NAME]
+            collections = database[settings.COLLECTION_USERS]
+            # await collections.drop()
+            if await collections.find_one(filter = {"phone": user}):
+                return
+            result = await collections.insert_one({"phone": user})
+            return result.acknowledged
+        except Exception as error:
+            print(f"Error save user: {error}")
+
+    async def get_all_users(self) -> list[User]:
+        """
+        Function that get all users.
+        """
+        try:
+            database = self.client[settings.DATABASE_NAME]
+            collections = database[settings.COLLECTION_USERS]
+            all_users = []
+            cursor = collections.find()
+            async for doc in cursor:
+                all_users.append(User(**doc))
+            return all_users
+        except Exception as error:
+            print(f"Error get all users: {error}")
+            return []
 
 mongo_connection = MongoConnection()

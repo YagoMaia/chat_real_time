@@ -55,19 +55,24 @@ export function ChatSidebar({
         <div className="p-2">
           {conversations.map((conversation) => (
             <button
-              key={conversation.user.id}
-              onClick={() => onSelectConversation(conversation.user.id)}
+              key={conversation.user.phone}
+              onClick={() => onSelectConversation(conversation.user.phone)}
               className={cn(
                 "flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors hover:bg-muted/50",
-                selectedUserId === conversation.user.id && "bg-muted",
+                selectedUserId === conversation.user.phone && "bg-muted",
               )}
             >
               <div className="relative">
                 <Avatar className="h-12 w-12">
-                  {/*<AvatarImage src={conversation.user.avatar || "/placeholder.svg"} alt={conversation.user.name} />*/}
-                  <AvatarImage src={undefined} alt={conversation.user.name} />
+                  <AvatarImage
+                    // src={"/placeholder.svg"}
+                    alt={conversation.user.phone}
+                  />
+                  <AvatarImage src={undefined} alt={conversation.user.phone} />
                   <AvatarFallback className="bg-primary/10 text-primary">
-                    {conversation.user.name.slice(0, 2).toUpperCase()}
+                    {/*{conversation.user.phone}*/}
+                    {/*{conversation.user.phone}*/}
+                    {conversation.user.phone.slice(1, 3).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 {conversation.user.isOnline && (
@@ -78,7 +83,7 @@ export function ChatSidebar({
               <div className="flex-1 overflow-hidden">
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-foreground">
-                    {conversation.user.name}
+                    {conversation.user.phone}
                   </span>
                   {conversation.lastMessage && (
                     <span className="text-xs text-muted-foreground">

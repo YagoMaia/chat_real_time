@@ -17,9 +17,9 @@ export function ChatHeader({ user }: ChatHeaderProps) {
         <div className="relative">
           <Avatar className="h-10 w-10">
             {/*<AvatarImage src={user.avatar || "/placeholder.svg"} alt={user.name} />*/}
-            <AvatarImage src={undefined} alt={user.name} />
+            <AvatarImage src={undefined} alt={user.phone} />
             <AvatarFallback className="bg-primary text-primary-foreground">
-              {user.name.slice(0, 2).toUpperCase()}
+              {user.phone.slice(1, 3).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           {user.isOnline && (
@@ -27,7 +27,7 @@ export function ChatHeader({ user }: ChatHeaderProps) {
           )}
         </div>
         <div className="flex flex-col">
-          <span className="font-semibold text-foreground">{user.name}</span>
+          <span className="font-semibold text-foreground">{user.phone}</span>
           <span className="text-xs text-muted-foreground">
             {user.isOnline ? "Online" : "Offline"}
           </span>

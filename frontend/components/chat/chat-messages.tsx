@@ -56,9 +56,9 @@ export function ChatMessages({
             >
               <Avatar className="h-8 w-8 shrink-0">
                 {/*<AvatarImage src={user.avatar || "/placeholder.svg"} alt={user.name} />*/}
-                <AvatarImage src={undefined} alt={user.name} />
+                <AvatarImage src={undefined} alt={user.phone} />
                 <AvatarFallback className="bg-primary text-primary-foreground text-xs">
-                  {user.name.slice(0, 2).toUpperCase()}
+                  {user.phone.slice(1, 3).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div
